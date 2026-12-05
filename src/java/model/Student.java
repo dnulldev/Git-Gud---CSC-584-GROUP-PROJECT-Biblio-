@@ -1,8 +1,11 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Student implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String studID;
     private String name;
@@ -69,5 +72,29 @@ public class Student implements Serializable {
 
     public void setCourse(String course) {
         this.course = course;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student)) return false;
+        Student student = (Student) o;
+        return Objects.equals(studID, student.studID);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(studID);
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "studID='" + studID + '\'' +
+                ", name='" + name + '\'' +
+                ", phoneNum='" + phoneNum + '\'' +
+                ", email='" + email + '\'' +
+                ", course='" + course + '\'' +
+                '}';
     }
 }

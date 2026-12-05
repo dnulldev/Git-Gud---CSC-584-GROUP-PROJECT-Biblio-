@@ -1,0 +1,52 @@
+CREATE TABLE Student (
+    StudID VARCHAR(20) PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    PhoneNum VARCHAR(20),
+    Email VARCHAR(100) NOT NULL,
+    Password VARCHAR(100) NOT NULL,
+    Course VARCHAR(100)
+);
+
+CREATE TABLE Staff (
+    StaffID VARCHAR(20) PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    PhoneNum VARCHAR(20),
+    Email VARCHAR(100) NOT NULL,
+    Password VARCHAR(100) NOT NULL,
+    Role VARCHAR(50)
+);
+
+CREATE TABLE Room (
+    RoomID VARCHAR(20) PRIMARY KEY,
+    StaffID VARCHAR(20),
+    RoomName VARCHAR(100) NOT NULL,
+    Capacity INT NOT NULL,
+    RoomType VARCHAR(50),
+    Status VARCHAR(30) DEFAULT 'Available',
+    CONSTRAINT FK_Room_Staff FOREIGN KEY (StaffID) REFERENCES Staff(StaffID)
+);
+
+CREATE TABLE Timeslot (
+    TimeSlotID VARCHAR(20) PRIMARY KEY,
+    StartTime TIME NOT NULL,
+    EndTime TIME NOT NULL,
+    DurationHours DECIMAL(4,2) NOT NULL
+);
+
+CREATE TABLE Booking (
+    BookingID VARCHAR(20) PRIMARY KEY,
+    StudID VARCHAR(20) NOT NULL,
+    RoomID VARCHAR(20) NOT NULL,
+    BookDate DATE NOT NULL,
+    Status VARCHAR(30) DEFAULT 'Pending',
+    CONSTRAINT FK_Booking_Student FOREIGN KEY (StudID) REFERENCES Student(StudID),
+    CONSTRAINT FK_Booking_Room FOREIGN KEY (RoomID) REFERENCES Room(RoomID)
+);
+
+CREATE TABLE Booking_Timeslot (
+    BookingID VARCHAR(20) NOT NULL,
+    TimeSlotID VARCHAR(20) NOT NULL,
+    CONSTRAINT PK_Booking_Timeslot PRIMARY KEY (BookingID, TimeSlotID),
+    CONSTRAINT FK_BT_Booking FOREIGN KEY (BookingID) REFERENCES Booking(BookingID),
+    CONSTRAINT FK_BT_Timeslot FOREIGN KEY (TimeSlotID) REFERENCES Timeslot(TimeSlotID)
+);

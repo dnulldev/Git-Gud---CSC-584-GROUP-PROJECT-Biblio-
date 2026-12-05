@@ -3,8 +3,11 @@ package model;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.sql.Time;
+import java.util.Objects;
 
 public class Timeslot implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String timeSlotID;
     private Time startTime;
@@ -51,5 +54,28 @@ public class Timeslot implements Serializable {
 
     public void setDurationHours(BigDecimal durationHours) {
         this.durationHours = durationHours;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Timeslot)) return false;
+        Timeslot timeslot = (Timeslot) o;
+        return Objects.equals(timeSlotID, timeslot.timeSlotID);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(timeSlotID);
+    }
+
+    @Override
+    public String toString() {
+        return "Timeslot{" +
+                "timeSlotID='" + timeSlotID + '\'' +
+                ", startTime=" + startTime +
+                ", endTime=" + endTime +
+                ", durationHours=" + durationHours +
+                '}';
     }
 }

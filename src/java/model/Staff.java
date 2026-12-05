@@ -1,8 +1,11 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Staff implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String staffID;
     private String name;
@@ -69,5 +72,29 @@ public class Staff implements Serializable {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Staff)) return false;
+        Staff staff = (Staff) o;
+        return Objects.equals(staffID, staff.staffID);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(staffID);
+    }
+
+    @Override
+    public String toString() {
+        return "Staff{" +
+                "staffID='" + staffID + '\'' +
+                ", name='" + name + '\'' +
+                ", phoneNum='" + phoneNum + '\'' +
+                ", email='" + email + '\'' +
+                ", role='" + role + '\'' +
+                '}';
     }
 }

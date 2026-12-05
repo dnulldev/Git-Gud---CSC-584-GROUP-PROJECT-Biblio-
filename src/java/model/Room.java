@@ -1,8 +1,11 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Room implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String roomID;
     private String staffID;
@@ -69,5 +72,30 @@ public class Room implements Serializable {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Room)) return false;
+        Room room = (Room) o;
+        return Objects.equals(roomID, room.roomID);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(roomID);
+    }
+
+    @Override
+    public String toString() {
+        return "Room{" +
+                "roomID='" + roomID + '\'' +
+                ", staffID='" + staffID + '\'' +
+                ", roomName='" + roomName + '\'' +
+                ", capacity=" + capacity +
+                ", roomType='" + roomType + '\'' +
+                ", status='" + status + '\'' +
+                '}';
     }
 }

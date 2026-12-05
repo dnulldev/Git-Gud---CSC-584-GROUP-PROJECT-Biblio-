@@ -2,8 +2,11 @@ package model;
 
 import java.io.Serializable;
 import java.sql.Date;
+import java.util.Objects;
 
 public class Booking implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private String bookingID;
     private String studID;
@@ -60,5 +63,29 @@ public class Booking implements Serializable {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Booking)) return false;
+        Booking booking = (Booking) o;
+        return Objects.equals(bookingID, booking.bookingID);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(bookingID);
+    }
+
+    @Override
+    public String toString() {
+        return "Booking{" +
+                "bookingID='" + bookingID + '\'' +
+                ", studID='" + studID + '\'' +
+                ", roomID='" + roomID + '\'' +
+                ", bookDate=" + bookDate +
+                ", status='" + status + '\'' +
+                '}';
     }
 }
